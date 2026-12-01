@@ -1,5 +1,5 @@
 const fs=require('fs');const path=require('path');const {Pool}=require('pg');
-const file=path.join(__dirname,'..','data.json');const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL}):null;
+const file=process.env.RBAC_DATA_FILE?path.resolve(process.env.RBAC_DATA_FILE):path.join(__dirname,'..','data.json');const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL}):null;
 const empty=()=>({users:[],events:[],subscriptions:[]});
 async function init(){if(pool){const sql=fs.readFileSync(path.join(__dirname,'..','sql','schema.sql'),'utf8');await pool.query(sql)}else if(!fs.existsSync(file))fs.writeFileSync(file,JSON.stringify(empty(),null,2));}
 async function all(table){if(!['users','events','subscriptions'].includes(table))throw Error('Tabela invalida');if(pool){const {rows}=await pool.query('SELECT * FROM '+table+' ORDER BY id');return rows}return JSON.parse(fs.readFileSync(file,'utf8'))[table]}

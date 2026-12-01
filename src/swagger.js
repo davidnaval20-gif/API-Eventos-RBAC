@@ -117,7 +117,7 @@ const doc = {
       get: { tags: ['Participantes'], summary: 'Consultar participante', description: 'USER so consulta o proprio perfil.',
         security: bearer, parameters: [idParam], responses: ok(ref('User')) },
       put: { tags: ['Participantes'], summary: 'Atualizar participante (PUT)',
-        description: 'ADMIN altera perfis e papeis; EDITOR/USER apenas o proprio perfil USER conforme as regras do servidor.',
+        description: 'ADMIN pode editar usuarios e papeis; EDITOR pode editar dados de contas USER; USER pode editar apenas o proprio perfil. Somente ADMIN altera papeis.',
         security: bearer, parameters: [idParam], requestBody: body(ref('UpdateUser')),
         responses: ok(ref('User')) },
       patch: { tags: ['Participantes'], summary: 'Atualizar participante (PATCH)',
